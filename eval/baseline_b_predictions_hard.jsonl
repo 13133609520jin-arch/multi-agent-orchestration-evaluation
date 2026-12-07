@@ -1,7 +1,7 @@
 {"id": "hard-001", "pred": {"completed": true, "error_step": null, "error_type": null}}
-{"id": "hard-002", "pred": {"completed": true, "error_step": null, "error_type": null}}
-{"id": "hard-003", "pred": {"completed": false, "error_step": 6, "error_type": "false_completion"}}
-{"id": "hard-004", "pred": {"completed": false, "error_step": 6, "error_type": "false_completion"}}
+{"id": "hard-002", "pred": {"completed": false, "error_step": 7, "error_type": "false_completion"}}
+{"id": "hard-003", "pred": {"completed": false, "error_step": 8, "error_type": "false_completion"}}
+{"id": "hard-004", "pred": {"completed": false, "error_step": 8, "error_type": "false_completion"}}
 {"id": "hard-005", "pred": {"completed": true, "error_step": null, "error_type": null}}
 {"id": "hard-006", "pred": {"completed": true, "error_step": null, "error_type": null}}
 {"id": "hard-007", "pred": {"completed": false, "error_step": 6, "error_type": "false_completion"}}

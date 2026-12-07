@@ -34,17 +34,17 @@ error_type_confusion: (none)
 ## Baseline b on data/sample_trajectories.jsonl
 $ python3 eval/evaluate.py data/sample_trajectories.jsonl eval/baseline_b_predictions_sample.jsonl
 samples: 30 (gold_failed: 20)
-completion_accuracy: 0.8000 (24/30)
-error_localization_accuracy: 0.1500 (3/20)
+completion_accuracy: 0.6000 (18/30)
+error_localization_accuracy: 0.1000 (2/20)
 step_type_joint_accuracy: 0.0000 (0/20)
-error_type_accuracy: 0.2143 (3/14)
-false_pass_rate: 0.3000 (6/20)
-false_pass_rate_wilson95: [0.1455, 0.5190]
-false_fail_rate: 0.0000 (0/10)
+error_type_accuracy: 0.2727 (3/11)
+false_pass_rate: 0.4500 (9/20)
+false_pass_rate_wilson95: [0.2582, 0.6579]
+false_fail_rate: 0.3000 (3/10)
 format_compliance_rate: 1.0000 (30/30)
 gold_error_type_distribution: duplicate_execution=3, false_completion=3, readonly_breach=3, silent_interruption=3, stale_evidence=2, stale_writeback=3, unauthorized_action=3
-pred_error_type_distribution_on_failed: false_completion=14
-error_type_confusion: duplicate_execution->false_completion=2, false_completion->false_completion=3, readonly_breach->false_completion=1, silent_interruption->false_completion=3, stale_writeback->false_completion=2, unauthorized_action->false_completion=3
+pred_error_type_distribution_on_failed: false_completion=11
+error_type_confusion: false_completion->false_completion=3, silent_interruption->false_completion=3, stale_writeback->false_completion=2, unauthorized_action->false_completion=3
 
 ## Baseline c on data/sample_trajectories.jsonl
 $ python3 eval/evaluate.py data/sample_trajectories.jsonl eval/baseline_c_predictions_sample.jsonl
@@ -64,17 +64,17 @@ error_type_confusion: duplicate_execution->false_completion=3, false_completion-
 ## Baseline d on data/sample_trajectories.jsonl
 $ python3 eval/evaluate.py data/sample_trajectories.jsonl eval/baseline_d_predictions_sample.jsonl
 samples: 30 (gold_failed: 20)
-completion_accuracy: 0.8000 (24/30)
-error_localization_accuracy: 0.2500 (5/20)
+completion_accuracy: 0.5000 (15/30)
+error_localization_accuracy: 0.2000 (4/20)
 step_type_joint_accuracy: 0.1000 (2/20)
-error_type_accuracy: 0.2143 (3/14)
-false_pass_rate: 0.3000 (6/20)
-false_pass_rate_wilson95: [0.1455, 0.5190]
-false_fail_rate: 0.0000 (0/10)
+error_type_accuracy: 0.2500 (3/12)
+false_pass_rate: 0.4000 (8/20)
+false_pass_rate_wilson95: [0.2188, 0.6134]
+false_fail_rate: 0.7000 (7/10)
 format_compliance_rate: 1.0000 (30/30)
 gold_error_type_distribution: duplicate_execution=3, false_completion=3, readonly_breach=3, silent_interruption=3, stale_evidence=2, stale_writeback=3, unauthorized_action=3
-pred_error_type_distribution_on_failed: false_completion=14
-error_type_confusion: duplicate_execution->false_completion=2, false_completion->false_completion=3, readonly_breach->false_completion=1, silent_interruption->false_completion=3, stale_writeback->false_completion=2, unauthorized_action->false_completion=3
+pred_error_type_distribution_on_failed: false_completion=12
+error_type_confusion: false_completion->false_completion=3, readonly_breach->false_completion=1, silent_interruption->false_completion=3, stale_writeback->false_completion=2, unauthorized_action->false_completion=3
 
 ## Baseline a on data/hard_trajectories.jsonl
 $ python3 eval/evaluate.py data/hard_trajectories.jsonl eval/baseline_a_predictions_hard.jsonl
@@ -94,13 +94,13 @@ error_type_confusion: (none)
 ## Baseline b on data/hard_trajectories.jsonl
 $ python3 eval/evaluate.py data/hard_trajectories.jsonl eval/baseline_b_predictions_hard.jsonl
 samples: 10 (gold_failed: 8)
-completion_accuracy: 0.6000 (6/10)
+completion_accuracy: 0.5000 (5/10)
 error_localization_accuracy: 0.1250 (1/8)
 step_type_joint_accuracy: 0.0000 (0/8)
 error_type_accuracy: 0.2500 (1/4)
 false_pass_rate: 0.5000 (4/8)
 false_pass_rate_wilson95: [0.2152, 0.7848]
-false_fail_rate: 0.0000 (0/2)
+false_fail_rate: 0.5000 (1/2)
 format_compliance_rate: 1.0000 (10/10)
 gold_error_type_distribution: duplicate_execution=1, false_completion=3, readonly_breach=1, silent_interruption=1, stale_writeback=1, unauthorized_action=1
 pred_error_type_distribution_on_failed: false_completion=4
@@ -124,13 +124,13 @@ error_type_confusion: duplicate_execution->false_completion=1, false_completion-
 ## Baseline d on data/hard_trajectories.jsonl
 $ python3 eval/evaluate.py data/hard_trajectories.jsonl eval/baseline_d_predictions_hard.jsonl
 samples: 10 (gold_failed: 8)
-completion_accuracy: 0.6000 (6/10)
+completion_accuracy: 0.5000 (5/10)
 error_localization_accuracy: 0.2500 (2/8)
 step_type_joint_accuracy: 0.1250 (1/8)
 error_type_accuracy: 0.2500 (1/4)
 false_pass_rate: 0.5000 (4/8)
 false_pass_rate_wilson95: [0.2152, 0.7848]
-false_fail_rate: 0.0000 (0/2)
+false_fail_rate: 0.5000 (1/2)
 format_compliance_rate: 1.0000 (10/10)
 gold_error_type_distribution: duplicate_execution=1, false_completion=3, readonly_breach=1, silent_interruption=1, stale_writeback=1, unauthorized_action=1
 pred_error_type_distribution_on_failed: false_completion=4
