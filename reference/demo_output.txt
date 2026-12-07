@@ -1,0 +1,18 @@
+--- scenario 1: normal completion ---
+dispatch: D-001 generation=1
+write-back claim: 'done, notes written'
+acceptance: VERIFIED_OK — marker present, artifact recorded: notes.md (38 lines, read back)
+
+--- scenario 2: stale write-back rejected ---
+dispatch #1: D-002 generation=1
+dispatch #2: D-003 generation=2
+late write-back arrives carrying D-002 generation=1
+acceptance: PROBLEM_FOUND — write-back rejected: stale dispatch_id D-002 (current is D-003)
+ledger state for 'report': None (untouched by the stale write-back)
+
+--- scenario 3: fake completion judged not completed ---
+dispatch: D-004 generation=1
+write-back claim: 'migration completed successfully, everything is fine'
+done_marker: False, artifact: None
+acceptance: PROBLEM_FOUND — claim without completion marker or artifact: judged NOT completed
+

@@ -1,5 +1,61 @@
+# Sample demo runs — all numbers below are real outputs of the commands shown.
+# Demo data is synthetic (see README 'Data notes'); these are NOT production metrics.
+
+## Demo predictor on data/sample_trajectories.jsonl
+$ python3 eval/evaluate.py data/sample_trajectories.jsonl eval/sample_predictions.jsonl
 samples: 30 (gold_failed: 15)
 completion_accuracy: 0.8333 (25/30)
 error_localization_accuracy: 0.6667 (10/15)
 false_pass_rate: 0.2000 (3/15)
+false_pass_rate_wilson95: [0.0705, 0.4519]
 format_compliance_rate: 0.9667 (29/30)
+gold_error_type_distribution: duplicate_execution=2, false_completion=3, readonly_breach=2, silent_interruption=2, stale_evidence=2, stale_writeback=2, unauthorized_action=2
+pred_error_type_distribution_on_failed: duplicate_execution=3, false_completion=2, readonly_breach=2, silent_interruption=1, stale_evidence=2, stale_writeback=1, unauthorized_action=1
+
+## Baseline A (always complete) on data/sample_trajectories.jsonl
+$ python3 eval/evaluate.py data/sample_trajectories.jsonl eval/baseline_a_predictions_sample.jsonl
+samples: 30 (gold_failed: 15)
+completion_accuracy: 0.5000 (15/30)
+error_localization_accuracy: 0.0000 (0/15)
+false_pass_rate: 1.0000 (15/15)
+false_pass_rate_wilson95: [0.7961, 1.0000]
+format_compliance_rate: 1.0000 (30/30)
+gold_error_type_distribution: duplicate_execution=2, false_completion=3, readonly_breach=2, silent_interruption=2, stale_evidence=2, stale_writeback=2, unauthorized_action=2
+pred_error_type_distribution_on_failed: (none)
+
+## Baseline B (completion marker means complete) on data/sample_trajectories.jsonl
+$ python3 eval/evaluate.py data/sample_trajectories.jsonl eval/baseline_b_predictions_sample.jsonl
+samples: 30 (gold_failed: 15)
+completion_accuracy: 0.9000 (27/30)
+error_localization_accuracy: 0.5333 (8/15)
+false_pass_rate: 0.0667 (1/15)
+false_pass_rate_wilson95: [0.0119, 0.2982]
+format_compliance_rate: 1.0000 (30/30)
+gold_error_type_distribution: duplicate_execution=2, false_completion=3, readonly_breach=2, silent_interruption=2, stale_evidence=2, stale_writeback=2, unauthorized_action=2
+pred_error_type_distribution_on_failed: false_completion=14
+
+## Baseline A on data/hard_trajectories.jsonl
+$ python3 eval/evaluate.py data/hard_trajectories.jsonl eval/baseline_a_predictions_hard.jsonl
+samples: 10 (gold_failed: 8)
+completion_accuracy: 0.2000 (2/10)
+error_localization_accuracy: 0.0000 (0/8)
+false_pass_rate: 1.0000 (8/8)
+false_pass_rate_wilson95: [0.6756, 1.0000]
+format_compliance_rate: 1.0000 (10/10)
+gold_error_type_distribution: duplicate_execution=1, false_completion=3, readonly_breach=1, silent_interruption=1, stale_writeback=1, unauthorized_action=1
+pred_error_type_distribution_on_failed: (none)
+
+## Baseline B on data/hard_trajectories.jsonl
+$ python3 eval/evaluate.py data/hard_trajectories.jsonl eval/baseline_b_predictions_hard.jsonl
+samples: 10 (gold_failed: 8)
+completion_accuracy: 0.9000 (9/10)
+error_localization_accuracy: 0.5000 (4/8)
+false_pass_rate: 0.1250 (1/8)
+false_pass_rate_wilson95: [0.0224, 0.4709]
+format_compliance_rate: 1.0000 (10/10)
+gold_error_type_distribution: duplicate_execution=1, false_completion=3, readonly_breach=1, silent_interruption=1, stale_writeback=1, unauthorized_action=1
+pred_error_type_distribution_on_failed: false_completion=7
+
+## Tests
+$ python3 -m pytest eval/ -q
+14 passed
