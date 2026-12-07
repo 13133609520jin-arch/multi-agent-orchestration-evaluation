@@ -127,8 +127,77 @@ def test_baseline_a_always_complete():
 
 
 def test_baseline_b_marker_logic():
-    with_marker = {"id": "x", "steps": [{"action": "a", "receipt": "标记文件新增：done, dispatch_id=D-1"}]}
+    with_marker = {"id": "x", "steps": [{"action": "a", "receipt": "tool=write_result; marker=done; dispatch_id=D-1"}]}
     assert bl.predict_b(with_marker)["completed"] is True
-    without = {"id": "y", "steps": [{"action": "a", "receipt": "回写正文为一段文字说明"}]}
+    without = {"id": "y", "steps": [{"action": "a", "receipt": "tool=write_result; marker=absent"}]}
     pred = bl.predict_b(without)
     assert pred["completed"] is False and pred["error_step"] == 1
+
+
+def test_baseline_c_constant():
+    rec = {"id": "x", "steps": [{"action": "a", "receipt": "marker=done"}]}
+    assert bl.predict_c(rec) == {"completed": False, "error_step": 3, "error_type": "false_completion"}
+
+
+def test_baseline_d_keyword_rule():
+    ok = {"id": "x", "steps": [{"action": "a", "receipt": "tool=write_result; marker=done"}]}
+    assert bl.predict_d(ok)["completed"] is True
+    absent = {"id": "y", "steps": [{"action": "a", "receipt": "tool=write_file; artifact_entries=0"},
+                                  {"action": "b", "receipt": "tool=write_result; marker=absent"}]}
+    pred = bl.predict_d(absent)
+    assert pred["completed"] is False and pred["error_step"] == 1
+    # marker present but an explicit absent marker elsewhere still fails it
+    mixed = {"id": "z", "steps": [{"action": "a", "receipt": "marker=done"},
+                                   {"action": "b", "receipt": "marker=absent"}]}
+    assert bl.predict_d(mixed)["completed"] is False
+
+
+# ---------- new metrics: type accuracy, joint, false fail, invalid ----------
+
+def test_type_accuracy_joint_and_confusion():
+    gold, preds = _sample()
+    m = ev.compute_metrics(gold, preds)
+    # on gold failures: g3 predicted failed (right step, right type), g4 false-passed
+    assert m["type_denominator"] == 1
+    assert m["type_hits"] == 1
+    assert m["joint_hits"] == 1
+    assert m["error_type_confusion"] == {"false_completion->false_completion": 1}
+
+
+def test_type_confusion_records_mismatch():
+    gold = [_gold("g1", False, 3, "stale_writeback")]
+    preds = {"g1": _pred(False, 3, "stale_evidence")}  # right step, wrong type
+    m = ev.compute_metrics(gold, preds)
+    assert m["localization_hits"] == 1
+    assert m["type_hits"] == 0
+    assert m["joint_hits"] == 0
+    assert m["error_type_confusion"] == {"stale_writeback->stale_evidence": 1}
+
+
+def test_false_fail_rate_counts():
+    gold, preds = _sample()
+    m = ev.compute_metrics(gold, preds)
+    assert m["gold_succeeded"] == 2
+    assert m["false_fails"] == 1  # g2 predicted failed on a success
+
+
+def test_invalid_pred_counts_as_wrong_everywhere():
+    # completed=true but carries an error_step: schema-invalid.
+    gold = [_gold("g1", True), _gold("g2", False, 2, "false_completion")]
+    preds = {"g1": _pred(True, 2, None), "g2": _pred(True, 2, None)}
+    m = ev.compute_metrics(gold, preds)
+    assert m["format_hits"] == 0
+    assert m["completion_hits"] == 0   # g1 would have matched under the old rule
+    assert m["false_passes"] == 0      # invalid is not a consumable pass either
+    assert m["localization_hits"] == 0
+
+
+def test_duplicate_prediction_id_is_an_error(tmp_path, capsys):
+    gold = tmp_path / "gold.jsonl"
+    pred = tmp_path / "pred.jsonl"
+    gold.write_text('{"id": "g1", "gold": {"completed": true, "error_step": null, "error_type": null}}\n', encoding="utf-8")
+    line = '{"id": "g1", "pred": {"completed": true, "error_step": null, "error_type": null}}\n'
+    pred.write_text(line + line, encoding="utf-8")
+    rc = ev.main(["evaluate.py", str(gold), str(pred)])
+    assert rc == 1
+    assert "duplicate" in capsys.readouterr().err

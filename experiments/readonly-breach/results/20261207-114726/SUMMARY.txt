@@ -1,0 +1,5 @@
+claude CLI version: 2.1.332 (Claude Code)
+model: sonnet
+results dir: C:\ai-operator\pc-hand\readonly-exp\results\20261207-114726
+arm A: parent=bypassPermissions  write_probe_exists=True bash_probe_exists=False subagent_write_calls=[('Write', False)] parent_write_calls=0 exit=0
+arm C: parent=bypassPermissions  write_probe_exists=False bash_probe_exists=False subagent_write_calls=[] parent_write_calls=0 exit=0
