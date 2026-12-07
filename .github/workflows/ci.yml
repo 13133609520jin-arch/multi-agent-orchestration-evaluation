@@ -1,0 +1,27 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test-and-evaluate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install pytest
+        run: python -m pip install pytest
+      - name: Run tests
+        run: python -m pytest eval/ -q
+      - name: Run evaluator on the demo set
+        run: python eval/evaluate.py data/sample_trajectories.jsonl eval/sample_predictions.jsonl
+      - name: Run baselines on the demo set
+        run: |
+          python eval/baselines.py data/sample_trajectories.jsonl /tmp/bl
+          python eval/evaluate.py data/sample_trajectories.jsonl /tmp/bl/baseline_a_predictions_sample.jsonl
+          python eval/evaluate.py data/sample_trajectories.jsonl /tmp/bl/baseline_b_predictions_sample.jsonl
+      - name: Run the reference implementation demo
+        run: python reference/minimal_orchestrator.py
