@@ -56,6 +56,8 @@ def predict_b(record):
 
 
 def write_predictions(records, predict, path):
+    parent = os.path.dirname(os.path.abspath(path))
+    os.makedirs(parent, exist_ok=True)
     with open(path, "w", encoding="utf-8") as f:
         for r in records:
             f.write(json.dumps({"id": r["id"], "pred": predict(r)}, ensure_ascii=False) + "\n")
