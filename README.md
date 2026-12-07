@@ -62,6 +62,7 @@ flowchart TD
 | [`eval/baselines.py`](eval/baselines.py) | 四个规则基线预测器（全判完成 / 见完成标记即判完成 / 常数全判失败＋第 3 步 / 关键词规则），生成基线预测文件 |
 | [`eval/leak_check.py`](eval/leak_check.py) | 泄漏自查脚本：逐字段成败出现率差、字段存在性规则准确率、绝对/相对常数定位，改数据后先跑它 |
 | [`experiments/readonly-breach/`](experiments/readonly-breach/readonly-experiment.md) | 可复现实验：只读声明在父会话放行模式下失效、工具白名单有效（脚本＋两轮运行证据） |
+| [`experiments/lora-trajectory-eval.md`](experiments/lora-trajectory-eval.md) | 实验记录：LoRA 微调 1.5B 小模型做轨迹判定的前后对照——类型判定实质提升，假通过率同时上升，代价如实记录 |
 | [`eval/sample_predictions.jsonl`](eval/sample_predictions.jsonl) | 对演示集的一份示例预测（故意含若干错误，指标非 100%） |
 | [`eval/sample_results.txt`](eval/sample_results.txt) | 评测脚本在演示集与困难集上的真实运行输出（sample demo） |
 | [`eval/test_evaluate.py`](eval/test_evaluate.py) | pytest 测试：指标计算、格式违规判定、Wilson 区间、基线规则 |
